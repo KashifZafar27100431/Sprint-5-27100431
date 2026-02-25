@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "331188552141",
+    "project_id": "test-list-kashif",
+    "storage_bucket": "test-list-kashif.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:331188552141:android:2dba07e28832e95f630484",
+        "android_client_info": {
+          "package_name": "com.example.lab5_starter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBM_qUJr9hMHl12vRC53cwc_2ki7T30jOs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
