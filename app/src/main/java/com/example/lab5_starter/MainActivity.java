@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity implements CityDialogFragmen
             return insets;
         });
 
-        // Initialize Firestore and Collection [cite: 186, 196]
+        // Initialize Firestore and Collection
         db = FirebaseFirestore.getInstance();
         citiesRef = db.collection("cities");
 
@@ -55,7 +55,7 @@ public class MainActivity extends AppCompatActivity implements CityDialogFragmen
         cityArrayAdapter = new CityArrayAdapter(this, cityArrayList);
         cityListView.setAdapter(cityArrayAdapter);
 
-        // Real-time listener to sync Firestore with ListView [cite: 210, 215, 217]
+        // Real-time listener to sync Firestore with ListView
         citiesRef.addSnapshotListener((value, error) -> {
             if (error != null) {
                 Log.e("Firestore", error.toString());
@@ -101,7 +101,7 @@ public class MainActivity extends AppCompatActivity implements CityDialogFragmen
     }
 
     private void deleteCityFromFirestore(City city) {
-        // Apply deletion to Firestore for persistence [cite: 252, 255, 256]
+        //  persistence
         citiesRef.document(city.getName())
                 .delete()
                 .addOnSuccessListener(aVoid -> Log.d("Firestore", "Document successfully deleted!"))
@@ -114,13 +114,13 @@ public class MainActivity extends AppCompatActivity implements CityDialogFragmen
         data.put("name", city.getName());
         data.put("province", city.getProvince());
 
-        // Save data to cloud [cite: 19, 231]
+        // Save data to cloud
         citiesRef.document(city.getName()).set(data);
     }
 
     @Override
     public void updateCity(City city, String newName, String newProvince) {
-        // Updated per lab exercise: Delete old entry and add new
+
         citiesRef.document(city.getName()).delete();
         addCity(new City(newName, newProvince));
     }
